@@ -2,7 +2,7 @@
 #include "VisualsHandler.cpp"
 #include "MapHandler.cpp"
 
-struct Game {
+class Game {
 	enum GameState
 	{
 		Running,
@@ -19,10 +19,15 @@ private:
 		}
 	}
 
-	
+	MapHandler mapHandler;
+	Player player;
+	VisualsHandler visualsHandler;
+
 public:
 	Game() {
-
+		this->mapHandler = MapHandler{};
+		this->player = Player{};
+		this->visualsHandler = VisualsHandler{};
 
 		GameLoop();
 	}
