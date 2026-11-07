@@ -145,6 +145,10 @@
     <ClCompile Include="Scripts\Player.cpp" />
     <ClCompile Include="Scripts\VisualsHandler.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Scripts\Game.h" />
+    <ClInclude Include="Scripts\MapHandler.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

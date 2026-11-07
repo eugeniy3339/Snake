@@ -5,6 +5,38 @@
 
 #include "MapHandler.cpp"
 
+class InputsHandler
+{
+private:
+	std::pair<bool, int> lastInputs;
+
+public:
+	InputsHandler() {
+		lastInputs = {false, 1};
+	}
+
+	std::pair<bool, int> GetInputs() {
+
+		if (GetAsyncKeyState('W'))
+			lastInputs = { false, -1 };
+		else if (GetAsyncKeyState('S'))
+			lastInputs = { false, 1 };
+		else if (GetAsyncKeyState('A'))
+			lastInputs = { true, -1 };
+		else if (GetAsyncKeyState('D'))
+			lastInputs = { true, 1 };
+
+		return lastInputs;
+	}
+
+	std::pair<int, int> ConvertInputs(std::pair<bool, int>& inputs) {
+		if (inputs.first)
+			return { inputs.second, 0 };
+		else
+			return { 0, inputs.second };
+	}
+};
+
 class Player
 {
 private:
@@ -18,9 +50,10 @@ private:
 	bool (*canWinPtr)();
 	void (*winGamePtr)();
 	void (*loseGamePtr)();
+	void (*spawnNewFood)();
 public:
-	Player(MapHandler& mapHandler, bool (*canWinPtr)(), void (*winGamePtr)(), void (*loseGamePtr)()) : mapHandler(mapHandler), canWinPtr(canWinPtr), winGamePtr(winGamePtr), loseGamePtr(loseGamePtr) {
-		inputsHandler = InputsHandler();
+	Player(MapHandler& mapHandler, bool (*canWinPtr)(), void (*winGamePtr)(), void (*loseGamePtr)(), void (*spawnNewFood)()) : mapHandler(mapHandler), canWinPtr(canWinPtr), winGamePtr(winGamePtr), loseGamePtr(loseGamePtr), spawnNewFood(spawnNewFood) {
+		inputsHandler = InputsHandler{};
 		snakePoses.push_back(curPos);
 	}
 
@@ -38,6 +71,10 @@ public:
 				mapHandler.SetCellState(lastCell.first, lastCell.second, Empty);
 				snakePoses.erase(snakePoses.begin());
 			}
+		}
+		else if (curCellState == Food)
+		{
+			spawnNewFood();
 		}
 		else if (curCellState == Snake)
 		{
@@ -70,29 +107,5 @@ public:
 			curPos.second = 0;
 		else if (curPos.second < 0)
 			curPos.second = HEIGHT - 1;
-	}
-};
-
-class InputsHandler
-{
-public:
-	std::pair<bool, int> GetInputs() {
-		if (GetAsyncKeyState('W'))
-			return { false, 1 };
-		if (GetAsyncKeyState('S'))
-			return { false, -1 };
-		if (GetAsyncKeyState('A'))
-			return { true, -1 };
-		if (GetAsyncKeyState('D'))
-			return { true, 1 };
-
-		return { false, 0 };
-	}
-
-	std::pair<int, int> ConvertInputs(std::pair<bool, int>& inputs) {
-		if (inputs.first)
-			return { inputs.second, 0 };
-		else
-			return { 0, inputs.second };
 	}
 };

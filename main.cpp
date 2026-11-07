@@ -1,4 +1,4 @@
-#include "Scripts/Game.cpp"
+#include "Scripts/Game.h"
 
 int main() {
 	Game game{};

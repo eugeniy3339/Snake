@@ -8,7 +8,7 @@ private:
 	const std::map<CellState, char> chars{
 			{ Snake, '|' },
 			{ Food, '-' },
-			{ Empty, ' ' }
+			{ Empty, '.' }
 	};
 
 	MapHandler& mapHandler;
